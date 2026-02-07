@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff1f5, #ffe4ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #3a2b32;
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 520px;
+      padding: 48px 40px;
+      border-radius: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin: 0 0 20px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 0 0 28px;
+      color: #4b3a42;
+    }
+
+    button {
+      padding: 14px 26px;
+      font-size: 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: #e24b6a;
+      color: white;
+      font-weight: 500;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 10px 20px rgba(226, 75, 106, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(226, 75, 106, 0.45);
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 28px;
+      font-size: 18px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #8a6a76;
+      font-style: italic;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="card">
+    <h1>So… about Valentine’s 💕</h1>
+
+    <p>
+      You already said yes, and I keep replaying that in my head.<br>
+      No stress, no big expectations. Just genuinely excited we’re here, and that you’re my Valentine.
+    </p>
+
+    <button onclick="reveal()">One more thing</button>
+
+    <div class="reveal" id="reveal">
+      <p>
+        Consider this your official notice that<br>
+        I’m planning something nice for us.<br><br>
+        Details intentionally withheld 😉
+      </p>
+    </div>
+
+    <footer>
+      See you soon.
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let confetti = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function createConfetti() {
+      confetti = [];
+      const colors = ['#ff4d6d', '#ffd166', '#cdb4db', '#a2d2ff'];
+
+      for (let i = 0; i < 140; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 4 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 5
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confetti.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, p.tilt, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.y += p.d;
+        p.x += Math.sin(p.y * 0.01);
+
+        if (p.y > canvas.height) confetti.splice(i, 1);
+      });
+
+      if (confetti.length > 0) {
+        requestAnimationFrame(drawConfetti);
+      }
+    }
+
+    function reveal() {
+      document.getElementById('reveal').style.display = 'block';
+      createConfetti();
+      drawConfetti();
+    }
+  </script>
+
+</body>
+</html>
